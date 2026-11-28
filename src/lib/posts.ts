@@ -15,6 +15,17 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
+    slug: "the-worst-time-to-pitch-is-january",
+    title: "The worst time to pitch investors is January",
+    description:
+      "Every founder plans to raise after the holidays. Why that crowds January, what investors are doing right now, and a free Q4 fundraising toolkit.",
+    seoDescription:
+      "The average VC deal takes 83 days to close. Why founders who wait until January to raise end up closing in April or May, plus a free Q4 toolkit.",
+    date: "2026-11-04",
+    readingTime: "5 min read",
+    tag: "Newsletter · Issue 03",
+  },
+  {
     slug: "the-87-5-percent-problem",
     title: "The 87.5% problem",
     description:
