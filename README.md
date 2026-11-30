@@ -5,13 +5,26 @@ fundraising advisory firm. Built to feel like an established advisory
 practice: paper-white ground, deep navy ink, gold hairlines, serif
 headlines, restrained motion.
 
+## 2026 redesign
+
+The main pages (home, about, for-startups, for-fund-managers, case-studies,
+faq, the blog index hero and the request page copy) are designed markup in
+`src/content/*.ts`, rendered by `src/components/site/RawHtml.tsx`. New images
+live in `public/img/`; event and team photos reuse `public/signal-nyc/` and `public/team/`.
+Testimonials open in an on-page YouTube player (`src/components/site/Enhance.tsx`,
+driven by `data-yt` attributes), which also runs the city clocks.
+Header and footer are `src/components/layout/`. Forms, the booking calendar,
+the blog posts, events, SMS opt-in and legal pages are unchanged and pick up
+the new type and colours through `tailwind.config.ts`. Fonts: Newsreader
+(serif) and Inter (sans).
+
 ## Stack
 
 - Next.js 14 (App Router) + TypeScript
 - Tailwind CSS 3
 - Native scrolling; all reveals are hand-rolled
   IntersectionObserver + CSS (no animation framework)
-- Source Serif 4 (headlines) and Source Sans 3 (body) via `next/font`
+- Newsreader (headlines) and Inter (body) via `next/font`
 - No database. The contact form is delivered by email (Resend)
 
 ## Pages

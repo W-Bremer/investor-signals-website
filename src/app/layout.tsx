@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
+import { Newsreader, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Enhance } from "@/components/site/Enhance";
 import "./globals.css";
 
-const serif = Source_Serif_4({
+const serif = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
+  adjustFontFallback: false,
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Source_Sans_3({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -23,25 +26,25 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://investorsignals.co
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Investor Signals | Meetings investors ask for",
+    default: "Investor Signals | A private investor network",
     template: "%s | Investor Signals",
   },
   description:
-    "We put your raise in front of angels, family offices, and venture funds we know personally. The investor reads first and says yes first, and only then is a meeting booked. Flat fee, no success fees.",
+    "A private network of individual investors, family offices and funds, personally introduced to the founders and fund managers they want to meet. Miami, New York and London.",
   openGraph: {
     type: "website",
     siteName: "Investor Signals",
     url: SITE_URL,
-    title: "Investor Signals | Meetings investors ask for",
+    title: "Investor Signals | A private investor network",
     description:
-      "Nobody funds a cold email. Warm investor introductions and raise advisory for founders and fund managers, from a network we know personally.",
+      "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Investor Signals" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Investor Signals | Meetings investors ask for",
+    title: "Investor Signals | A private investor network",
     description:
-      "Nobody funds a cold email. Warm investor introductions and raise advisory for founders and fund managers, from a network we know personally.",
+      "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
     images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
@@ -85,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Enhance />
         <Analytics />
       </body>
     </html>

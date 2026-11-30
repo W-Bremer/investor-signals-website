@@ -1,83 +1,93 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { PageHero } from "@/components/sections/PageHero";
-import { ClosingCta } from "@/components/sections/ClosingCta";
-import { Reveal } from "@/components/motion/Reveal";
-import { ArrowRight } from "@/components/ui/icons";
+import { RawHtml } from "@/components/site/RawHtml";
+import { html as hero } from "@/content/blog_hero";
 import { POSTS } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Insights",
   description:
-    "Notes from inside the raise: how introductions actually happen, what investors respond to, and the playbooks we use every week, written by the Investor Signals team.",
+    "A weekly note from inside the network: where capital is moving, what investors are asking for, and what that means for your next raise.",
 };
 
 function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
-    month: "long",
+    month: "short",
     day: "numeric",
     timeZone: "UTC",
   });
 }
 
+const serif = "var(--font-serif), Georgia, serif";
+
 export default function BlogPage() {
   return (
     <>
-      <PageHero
-        label="Blog"
-        title="Notes from inside the raise."
-        intro="What we learn running introductions and advisory every week, written down. New pieces publish regularly; everything here is free and nothing is gated."
-      />
-
-      <section>
-        <div className="container-edge py-16 md:py-20">
-          {POSTS.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 90}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="group block border-t border-navy/10 py-10 first:border-t-0 first:pt-0 md:py-12"
-              >
-                {i === 0 && post.image && (
-                  <div className="relative mb-10 aspect-[21/9] overflow-hidden bg-paper-deep">
-                    <Image
-                      src={post.image.src}
-                      alt={post.image.alt}
-                      fill
-                      priority
-                      sizes="(min-width: 1200px) 1100px, 100vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                    />
-                  </div>
-                )}
-                <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-                  <div className="lg:col-span-3">
-                    <p className="eyebrow">{post.tag}</p>
-                    <p className="mt-3 font-sans text-[0.875rem] text-navy/55">
-                      {formatDate(post.date)} · {post.readingTime}
-                    </p>
-                  </div>
-                  <div className="lg:col-span-8">
-                    <h2 className="max-w-3xl font-serif text-display-sm font-semibold text-navy transition-colors duration-300 group-hover:text-navy-600">
-                      {post.title}
-                    </h2>
-                    <p className="mt-4 max-w-[44rem] font-sans text-[0.9375rem] leading-[1.75] text-navy/65">
-                      {post.description}
-                    </p>
-                    <span className="link-arrow mt-6 inline-flex items-center gap-2.5 font-sans text-[0.9375rem] font-semibold text-navy">
-                      <span className="link-quiet">Read the piece</span>
-                      <ArrowRight className="arrow-slide h-[0.8em] w-[0.8em] text-gold-600" />
-                    </span>
-                  </div>
+      <RawHtml html={hero} />
+      <section className="ns" style={{ maxWidth: 1320, margin: "0 auto", padding: "0 40px 120px" }}>
+        <div style={{ borderTop: "1px solid #14171C" }}>
+          {POSTS.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="row"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "20px 56px",
+                alignItems: "center",
+                padding: "44px 0",
+                borderBottom: "1px solid #DDD8CE",
+              }}
+            >
+              <div style={{ flex: "0 0 200px", fontSize: 13, lineHeight: 1.7, color: "#8A8F98" }}>
+                <div style={{ color: "#8A6E45", letterSpacing: 2, textTransform: "uppercase", fontSize: 11.5 }}>
+                  {post.tag}
                 </div>
-              </Link>
-            </Reveal>
+                <div style={{ marginTop: 6 }}>{formatDate(post.date)}</div>
+                <div>{post.readingTime}</div>
+              </div>
+              <div style={{ flex: "1 1 560px" }}>
+                <h2
+                  style={{
+                    margin: "0 0 12px",
+                    fontFamily: serif,
+                    fontWeight: 400,
+                    fontSize: 38,
+                    lineHeight: 1.12,
+                    letterSpacing: "-.3px",
+                  }}
+                >
+                  {post.title}
+                </h2>
+                <p style={{ margin: 0, maxWidth: 720, fontSize: 16, lineHeight: 1.7, color: "#4A4E55" }}>
+                  {post.description}
+                </p>
+              </div>
+              <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", gap: 12, fontSize: 14, fontWeight: 500 }}>
+                <span>Read the article</span>
+                <span
+                  className="arr"
+                  aria-hidden="true"
+                  style={{
+                    width: 48,
+                    height: 48,
+                    border: "1px solid #14171C",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 18,
+                  }}
+                >
+                  →
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
-
-      <ClosingCta />
     </>
   );
 }

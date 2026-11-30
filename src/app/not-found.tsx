@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section className="border-b border-navy/10">
-      <div className="container-edge pb-28 pt-40 md:pt-48">
+      <div className="container-edge pb-28 pt-24 md:pt-32">
         <p className="eyebrow">404</p>
         <h1 className="mt-7 max-w-3xl font-serif text-display-xl font-semibold text-navy">
           There is no page here.
