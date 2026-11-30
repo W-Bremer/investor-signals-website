@@ -17,7 +17,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-navy/10">
-      <div className="container-edge pb-16 pt-36 md:pb-20 md:pt-44">
+      <div className="container-edge pb-16 pt-20 md:pb-20 md:pt-28">
         <p className="hero-fade eyebrow" style={{ "--hf-delay": "100ms" } as React.CSSProperties}>
           {label}
         </p>
