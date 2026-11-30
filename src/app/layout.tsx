@@ -38,14 +38,12 @@ export const metadata: Metadata = {
     title: "Investor Signals | A private investor network",
     description:
       "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Investor Signals" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Investor Signals | A private investor network",
     description:
       "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
-    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };
