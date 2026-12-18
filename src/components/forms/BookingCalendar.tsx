@@ -1,24 +1,26 @@
 "use client";
 
 import Script from "next/script";
+import { track } from "@vercel/analytics";
 
-/**
- * The firm's booking calendar (LeadConnector). The companion script
- * auto-sizes the iframe to the widget; the min-height keeps the page
- * from jumping while it loads.
- */
+const calendar = "https://api.leadconnectorhq.com/widget/booking/JG2TsDet4jef6BwPQmGV";
+
 export function BookingCalendar() {
   return (
-    <div className="border border-navy/10 bg-white shadow-note">
+    <>
+      <p className="intro-calendar-link">
+        <a className="text-link" href={calendar} target="_blank" rel="noopener noreferrer"
+          onClick={() => track("Calendar opened separately")}>
+          Open calendar in a new tab
+        </a>
+      </p>
       <iframe
-        src="https://api.leadconnectorhq.com/widget/booking/JG2TsDet4jef6BwPQmGV"
+        src={calendar}
         title="Schedule a consultation with Investor Signals"
-        scrolling="no"
         id="JG2TsDet4jef6BwPQmGV_booking"
-        className="block w-full border-0"
-        style={{ minHeight: "700px", overflow: "hidden" }}
+        className="intro-widget"
       />
-      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="lazyOnload" />
-    </div>
+      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
+    </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight } from "@/components/ui/icons";
+import { track } from "@vercel/analytics";
 import { NEWSLETTER_SUCCESS } from "@/lib/newsletter";
 
 type Status = "idle" | "submitting" | "success";
@@ -38,6 +38,7 @@ export function NewsletterForm({
       const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (res.ok && body?.ok) {
         setStatus("success");
+        track("Newsletter subscribed", {variant});
       } else {
         setStatus("idle");
         setError(body?.error ?? "Something went wrong on our end. Please try again.");
@@ -59,7 +60,7 @@ export function NewsletterForm({
   const inline = variant === "inline";
 
   return (
-    <form onSubmit={onSubmit} className={`relative ${className}`} noValidate={false}>
+    <form onSubmit={onSubmit} className={`newsletter-fields relative ${className}`} noValidate={false}>
       <div className={inline ? "grid gap-x-6 gap-y-5 md:grid-cols-[1fr_1.4fr_auto] md:items-end" : "grid gap-8"}>
         <div>
           <label htmlFor={`${uid}-first`} className="field-label">
@@ -96,7 +97,7 @@ export function NewsletterForm({
           }`}
         >
           <span>{status === "submitting" ? "Adding you" : "Subscribe"}</span>
-          <ArrowRight className="arrow-slide h-[0.85em] w-[0.85em] opacity-80" />
+
         </button>
       </div>
 

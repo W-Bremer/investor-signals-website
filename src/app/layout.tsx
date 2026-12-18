@@ -1,94 +1,43 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Newsreader, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Enhance } from "@/components/site/Enhance";
+import { origin, preview } from "@/lib/meta";
 import "./globals.css";
+import "./edition.css";
 
-const serif = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  adjustFontFallback: false,
-  variable: "--font-serif",
-  display: "swap",
+const serif = localFont({
+  src:[{ path:"../fonts/source-serif.woff2", weight:"200 900", style:"normal" },
+       { path:"../fonts/source-italic.woff2", weight:"200 900", style:"italic" }],
+  variable:"--font-serif", display:"swap", adjustFontFallback:"Times New Roman"
 });
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://investorsignals.co";
-
+const sans = localFont({src:"../fonts/inter.woff2",weight:"100 900",variable:"--font-sans",display:"swap"});
+export const viewport: Viewport = {themeColor:"#10242d"};
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Investor Signals | A private investor network",
-    template: "%s | Investor Signals",
-  },
-  description:
-    "A private network of individual investors, family offices and funds, personally introduced to the founders and fund managers they want to meet. Miami, New York and London.",
-  openGraph: {
-    type: "website",
-    siteName: "Investor Signals",
-    url: SITE_URL,
-    title: "Investor Signals | A private investor network",
-    description:
-      "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Investor Signals | A private investor network",
-    description:
-      "Private capital, personally introduced. Individual investors, family offices and funds, introduced to the founders and fund managers they want to meet.",
-  },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(origin),
+  title:{default:"Investor Signals",template:"%s | Investor Signals"},
+  description:"Private investor introductions for founders and fund managers. Investors read your materials and ask to meet before a call goes on your calendar.",
+  robots: { index: !preview, follow: !preview }
 };
-
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Investor Signals LLC",
-  url: SITE_URL,
-  description:
-    "Investor introduction and fundraising advisory firm. Every introduction is accepted by the investor before it is booked.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Miami",
-    addressRegion: "FL",
-    addressCountry: "US",
-  },
-  areaServed: "US",
+const identity = {
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":origin+"/#firm",name:"Investor Signals",legalName:"Investor Signals LLC",url:origin,
+    logo:origin+"/icon.svg",description:"Private investor introductions and fundraising advisory for founders and fund managers.",
+    address:{"@type":"PostalAddress",addressLocality:"Miami",addressRegion:"FL",addressCountry:"US"}},
+    {"@type":"WebSite","@id":origin+"/#website",url:origin,name:"Investor Signals",publisher:{"@id":origin+"/#firm"}}
+  ]
 };
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className={`no-js ${serif.variable} ${sans.variable}`}>
-      <body className="grain min-h-screen font-sans antialiased">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.replace('no-js','js');",
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-navy focus:px-4 focus:py-2 focus:text-paper"
-        >
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <Enhance />
-        <Analytics />
-      </body>
-    </html>
-  );
+  return <html lang="en" className={serif.variable+" "+sans.variable}>
+    <body className="font-sans antialiased">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(identity)}}/>
+      <a href="#main" className="skip-site">Skip to content</a>
+      <Header/>
+      <main id="main">{children}</main>
+      <Footer/>
+      <Analytics/>
+    </body>
+  </html>;
 }

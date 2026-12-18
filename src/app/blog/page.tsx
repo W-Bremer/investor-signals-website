@@ -1,93 +1,38 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { RawHtml } from "@/components/site/RawHtml";
-import { html as hero } from "@/content/blog_hero";
 import { POSTS } from "@/lib/posts";
+import { origin, pageMeta } from "@/lib/meta";
+import { StoryLink } from "./publication";
 
-export const metadata: Metadata = {
-  title: "Insights",
-  description:
-    "A weekly note from inside the network: where capital is moving, what investors are asking for, and what that means for your next raise.",
-};
+export const metadata = pageMeta(
+  "/blog",
+  "Fundraising insights for founders and fund managers",
+  "Learn how investors find opportunities, what makes a strong introduction and how to prepare for a raise. Read field notes from the Investor Signals team."
+);
 
-function formatDate(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-const serif = "var(--font-serif), Georgia, serif";
-
-export default function BlogPage() {
+export default function Insights() {
+  const [latest, ...more] = POSTS;
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Investor Signals insights",
+    url: `${origin}/blog`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: POSTS.map((post, i) => ({
+        "@type": "ListItem", position: i + 1, name: post.title, url: `${origin}/blog/${post.slug}`,
+      })),
+    },
+  };
   return (
-    <>
-      <RawHtml html={hero} />
-      <section className="ns" style={{ maxWidth: 1320, margin: "0 auto", padding: "0 40px 120px" }}>
-        <div style={{ borderTop: "1px solid #14171C" }}>
-          {POSTS.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="row"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "20px 56px",
-                alignItems: "center",
-                padding: "44px 0",
-                borderBottom: "1px solid #DDD8CE",
-              }}
-            >
-              <div style={{ flex: "0 0 200px", fontSize: 13, lineHeight: 1.7, color: "#8A8F98" }}>
-                <div style={{ color: "#8A6E45", letterSpacing: 2, textTransform: "uppercase", fontSize: 11.5 }}>
-                  {post.tag}
-                </div>
-                <div style={{ marginTop: 6 }}>{formatDate(post.date)}</div>
-                <div>{post.readingTime}</div>
-              </div>
-              <div style={{ flex: "1 1 560px" }}>
-                <h2
-                  style={{
-                    margin: "0 0 12px",
-                    fontFamily: serif,
-                    fontWeight: 400,
-                    fontSize: 38,
-                    lineHeight: 1.12,
-                    letterSpacing: "-.3px",
-                  }}
-                >
-                  {post.title}
-                </h2>
-                <p style={{ margin: 0, maxWidth: 720, fontSize: 16, lineHeight: 1.7, color: "#4A4E55" }}>
-                  {post.description}
-                </p>
-              </div>
-              <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", gap: 12, fontSize: 14, fontWeight: 500 }}>
-                <span>Read the article</span>
-                <span
-                  className="arr"
-                  aria-hidden="true"
-                  style={{
-                    width: 48,
-                    height: 48,
-                    border: "1px solid #14171C",
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 18,
-                  }}
-                >
-                  →
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
+    <div className="wrap edition">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, "\\u003c") }} />
+      <div className="edition-mast">
+        <h1 className="display">Insights</h1>
+        <p>Field notes for founders and fund managers from our conversations with investors.</p>
+        <Link href="/newsletter" className="text-link">Get the newsletter</Link>
+      </div>
+      {latest && <StoryLink post={latest} lead />}
+      {more.map(post => <StoryLink key={post.slug} post={post} />)}
+    </div>
   );
 }

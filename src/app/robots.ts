@@ -1,10 +1,7 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://investorsignals.co";
-
+import { origin,preview } from "@/lib/meta";
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+  return preview ? {rules:{userAgent:"*",disallow:"/"}} : {
+    rules:{userAgent:"*",allow:"/",disallow:"/api/"},sitemap:origin+"/sitemap.xml"
   };
 }

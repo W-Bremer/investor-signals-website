@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#0A1F3F"/>
-  <rect x="5" y="5" width="54" height="54" rx="3" fill="none" stroke="#C5A55A" stroke-opacity="0.9" stroke-width="1.5"/>
-  <text x="32" y="43.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" letter-spacing="1" fill="#FBFAF7">IS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="12" fill="#10242d"/><path fill="#fffaf2" d="M9 40V29l7-4v15zm10-2V21l7-4v21zm10-2V13l7-4v27zm10-3V19l7-4v18z"/></svg>

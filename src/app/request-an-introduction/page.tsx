@@ -1,64 +1,40 @@
-import type { Metadata } from "next";
-import { RawHtml } from "@/components/site/RawHtml";
-import { IntroductionForm } from "@/components/forms/IntroductionForm";
-import { BookingCalendar } from "@/components/forms/BookingCalendar";
-import { html as intro } from "@/content/request_intro";
+import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
+import { RequestOptions } from "./RequestOptions";
+import "./request.css";
 
-export const metadata: Metadata = {
-  title: "Request an Introduction",
-  description:
-    "Book a call with the team, or tell us about your raise in writing. We take on raises of $1M and up, and you will hear from us within one business day.",
-};
+export const metadata = pageMeta(
+  "/request-an-introduction",
+  "Request an introduction",
+  "Raising $1M or more? Book a call or tell Investor Signals about your company or fund. We’ll discuss which investors could be a fit for your raise."
+);
 
-const eyebrow = {
-  margin: "0 0 22px",
-  fontSize: 12,
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  color: "#8A6E45",
-};
-
-export default function RequestIntroductionPage() {
+export default function RequestPage() {
   return (
-    <>
-      <section
-        className="ns"
-        style={{
-          maxWidth: 1320,
-          margin: "0 auto",
-          padding: "120px 40px 100px",
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 80,
-          alignItems: "flex-start",
-        }}
-      >
-        <RawHtml html={intro} className="ns-req-intro" />
-        <div id="book" style={{ flex: "1 1 620px", minWidth: 0 }}>
-          <p style={eyebrow}>Book a call with the team</p>
-          <BookingCalendar />
-        </div>
+    <div className="wrap intro-request">
+      <section className="intro-opening">
+        <h1 className="display">Let’s talk about your raise.</h1>
+        <p>
+          We work with founders and fund managers raising $1M or more. On a first
+          call, we’ll discuss who you’d like to meet and whether anyone in our
+          network fits.
+        </p>
+        <p className="intro-investor">
+          Investing capital?{" "}
+          <Link href="/for-investors" className="text-link">Join the network</Link>
+        </p>
       </section>
-
-      <section style={{ background: "#EFECE5" }}>
-        <div className="ns" style={{ maxWidth: 1320, margin: "0 auto", padding: "100px 40px 120px" }}>
-          <div style={{ maxWidth: 760 }}>
-            <p style={eyebrow}>Prefer to write first?</p>
-            <h2
-              style={{
-                margin: "0 0 40px",
-                fontFamily: "var(--font-serif), Georgia, serif",
-                fontWeight: 400,
-                fontSize: 40,
-                lineHeight: 1.1,
-              }}
-            >
-              Tell us about your raise.
-            </h2>
-            <IntroductionForm />
-          </div>
-        </div>
-      </section>
-    </>
+      <RequestOptions />
+      <figure className="intro-reference">
+        <blockquote>
+          “I wasn’t starting from zero every time, and that mattered more than
+          having a volume of calls.”
+        </blockquote>
+        <figcaption>
+          <Link href="/case-studies" className="text-link">Todd Bower</Link>
+          <span>Founder, Bower Software</span>
+        </figcaption>
+      </figure>
+    </div>
   );
 }

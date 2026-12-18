@@ -6,9 +6,9 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#14171C",
+          DEFAULT: "#10242d",
           950: "#0B0D10",
-          900: "#14171C",
+          900: "#10242d",
           800: "#1D2127",
           700: "#2A2F36",
           600: "#3A3F47",
@@ -19,7 +19,7 @@ const config: Config = {
         },
         gold: {
           DEFAULT: "#C9A86E",
-          700: "#8A6E45",
+          700: "#79552e",
           600: "#9C7D4E",
           500: "#B89660",
           400: "#C9A86E",
@@ -27,8 +27,8 @@ const config: Config = {
           200: "#EDE2C7",
         },
         paper: {
-          DEFAULT: "#F7F5F0",
-          tint: "#EFECE5",
+          DEFAULT: "#faf9f6",
+          tint: "#eef0ec",
           deep: "#E4E1DA",
         },
         ivory: "#F3EFE6",
