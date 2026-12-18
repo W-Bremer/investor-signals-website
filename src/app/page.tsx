@@ -5,7 +5,22 @@ import { Affiliations } from "@/components/edition/Affiliations";
 import { Stories } from "@/components/edition/Stories";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata=pageMeta("/","Private Investor Introductions for Founders & Funds","Meet investors who have reviewed your raise and asked to speak. Personal introductions to angels, family offices and funds for founders and fund managers.");
-export default function HomePage(){
-  return <><Stage/><Affiliations/><Process/><Network/><Stories/><Gather/><Questions/><Close/></>
+export const metadata = pageMeta(
+  "/",
+  "Investor Introductions for Founders & Funds",
+  "Meet investors who have reviewed your raise and asked to speak. Personal introductions to angels, family offices and funds for founders and fund managers.",
+);
+export default function HomePage() {
+  return (
+    <>
+      <Stage />
+      <Affiliations />
+      <Process />
+      <Network />
+      <Stories />
+      <Gather />
+      <Questions />
+      <Close />
+    </>
+  );
 }

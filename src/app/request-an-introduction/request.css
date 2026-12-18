@@ -11,8 +11,8 @@
   color: var(--request-ink);
 }
 .intro-opening h1 {
-  max-width: 12ch;
-  font-size: clamp(3rem, 5.2vw, 5.4rem);
+  max-width: 14ch;
+  font-size: clamp(2.9rem, 4.55vw, 4.5rem);
   line-height: 1.02;
   text-wrap: balance;
   margin: 0 0 1.6rem;
