@@ -1,10 +1,9 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
-import { track } from "@vercel/analytics";
 const groups = [
   {
-    name: "Family offices",
+    name: "Family & private investment offices",
+    description:
+      "Single-family and multi-family offices that can invest patient capital over a longer horizon.",
     members: [
       "Stelac",
       "Ligo Partners",
@@ -21,7 +20,8 @@ const groups = [
     ],
   },
   {
-    name: "Angel groups",
+    name: "Angel groups & syndicates",
+    description: "Groups that bring together individual angels and operators who invest their own money.",
     members: [
       "Sand Hill Angels",
       "Gaingels",
@@ -38,7 +38,8 @@ const groups = [
     ],
   },
   {
-    name: "Funds",
+    name: "Venture & institutional funds",
+    description: "Fund investors ranging from emerging managers to established venture partnerships.",
     members: [
       "Antler",
       "Hustle Fund",
@@ -56,46 +57,53 @@ const groups = [
   },
 ];
 export function Network() {
-  const [selected, select] = useState(0);
   return (
     <section className="network" id="network">
-      <div className="wrap section-space network-grid">
-        <div>
+      <div className="wrap section-space">
+        <div className="network-grid">
           <h2 className="display">Who’s in the network?</h2>
-          <p className="prose-copy">
-            Over 250 participants have joined by signed agreement. Each quarter we ask what they’re investing
-            in and where they’ve already committed their capital.
-          </p>
-          <Link href="/for-investors" className="text-link">
-            Join as an investor
-          </Link>
+          <div>
+            <p className="body-type">
+              More than 250 investors have joined by signed agreement. We vet each participant and check in
+              every quarter to learn who’s investing, what they’re looking for and where they’ve finished
+              allocating for the year.
+            </p>
+            <Link href="/for-investors" className="text-link">
+              Join as an investor
+            </Link>
+          </div>
         </div>
-        <div>
-          <div role="group" aria-label="Explore investor affiliations" className="filters">
-            {groups.map(({ name }, i) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={selected === i}
-                onClick={() => {
-                  select(i);
-                  track("Investor category", { category: name });
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite">
-            <ul className="directory" key={selected}>
-              {groups[selected].members.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
-          <p className="note">
-            Affiliations are those of individual participants. Listing a firm does not imply its endorsement.
+        <div className="roster">
+          {groups.map(({ name, description, members }) => (
+            <section key={name}>
+              <h3 className="display">{name}</h3>
+              <p>{description}</p>
+              <ul role="list">
+                {members.map((member) => (
+                  <li key={member}>{member}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <div className="roster-foot">
+          <p>
+            Another 200+ participants include individual angels, operators and principals who make their own
+            investment decisions.
           </p>
+          <p className="note">
+            These firms are affiliations of individual participants. Listing a firm does not imply its
+            endorsement.
+          </p>
+        </div>
+        <div className="mandates">
+          <h3>Opportunities we take on</h3>
+          <ul role="list">
+            <li>Companies from early stage through growth</li>
+            <li>Fund managers raising from LPs</li>
+            <li>Real estate</li>
+            <li>Special situations</li>
+          </ul>
         </div>
       </div>
     </section>

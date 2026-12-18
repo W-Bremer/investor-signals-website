@@ -16,7 +16,8 @@ const groups = [
   {
     title: "Discover",
     links: [
-      ["The firm", "/about"],
+      ["About and team", "/about"],
+      ["Our network", "/#network"],
       ["Stories", "/case-studies"],
       ["Events", "/events"],
       ["Insights", "/blog"],
@@ -37,7 +38,7 @@ const groups = [
 export function Footer() {
   return (
     <footer className="end">
-      <HideOn paths={["/newsletter", "/request-an-introduction"]}>
+      <HideOn paths={["/newsletter"]}>
         <section className="letters">
           <div className="wrap letter-row">
             <div>
@@ -52,7 +53,11 @@ export function Footer() {
         <div className="foot-top">
           <div>
             <Brand />
-            <p>Miami, New York and London</p>
+            <p>
+              A private investor network.
+              <br />
+              Miami, New York and London
+            </p>
           </div>
           {groups.map(({ title, links }) => (
             <div key={title}>

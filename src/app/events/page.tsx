@@ -21,8 +21,8 @@ export default function Page() {
         <header className="page-opening">
           <h1 className="display">The Signal series</h1>
           <p className="prose-copy">
-            Private gatherings where investors, founders and fund managers can get to know each other away
-            from a pitch deck.
+            Private gatherings for fund managers, LPs, family offices and lenders. We speak with each member
+            and plan the seating around who should meet. You’ll know who to look for before you arrive.
           </p>
         </header>
         <Image
@@ -35,7 +35,11 @@ export default function Page() {
           sizes="90vw"
         />
         <section className="section-space">
-          <h2 className="display">Upcoming gatherings</h2>
+          <h2 className="display">The Signal Tour</h2>
+          <p className="prose-copy">
+            The upcoming gatherings are exclusive to Synapse Network members. San Francisco and Park City are
+            confirmed.
+          </p>
           {TOUR_EVENTS.filter((e) => e.status === "Confirmed").map((e) => (
             <div className="tour-stop" key={e.name}>
               <div>
@@ -57,11 +61,15 @@ export default function Page() {
               </a>
             </div>
           ))}
+          <p className="body-type tour-more">
+            Three more stops are planned. Dates and locations for the remaining events will be announced here.
+          </p>
         </section>
-        <section className="past">
+        <section className="past" id="signal-nyc">
           <h2 className="display">Signal NYC</h2>
           <p className="prose-copy">
-            On October 15, 2026, our network gathered at Reserve Padel in Hudson Yards, New York.
+            On October 15, 2026, the tour opened at Reserve Padel in Hudson Yards, New York. Our clients met
+            angel group leads, family offices, LPs and fund managers on and off the court.
           </p>
           <div className="gallery">
             {GALLERY_GRID.map((p) => (

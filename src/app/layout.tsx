@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { origin, preview } from "@/lib/meta";
 import "./globals.css";
 import "./edition.css";
+import "./network.css";
 
 const serif = localFont({
   src: [

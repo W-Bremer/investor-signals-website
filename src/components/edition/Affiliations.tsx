@@ -2,10 +2,13 @@ export function Affiliations() {
   return (
     <aside aria-label="Selected investor affiliations" className="affiliations">
       <div className="wrap affiliation-wrap">
-        <p>
-          Our network includes
-          <br /> investors from
-        </p>
+        <a className="member-count" href="#network">
+          <strong>250+</strong>
+          <span>
+            signed participants
+            <br /> including investors from
+          </span>
+        </a>
         <ul className="names" role="list">
           <li className="antler">Antler</li>
           <li className="gaingels">Gaingels</li>

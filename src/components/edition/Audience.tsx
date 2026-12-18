@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Close, Schema, Trail, request, fundRequest, join } from "./Sections";
+import { Close, Process, Schema, Trail, request, fundRequest, join } from "./Sections";
 import { Stories } from "./Stories";
 import { origin } from "@/lib/meta";
 
@@ -15,20 +15,36 @@ const audiences = {
       "Raising $1 million or more? We introduce early-stage and growth companies to angels, family offices and funds investing in their sector.",
     action: "Discuss your round",
     url: request,
-    section: "How we prepare for your round.",
-    note: "Bring your deck and tell us where the round stands. We’ll start with who you want at the table and what you need from them.",
+    section: "What’s included for founders",
+    note: "We work with early-stage and growth companies raising $1 million or more. That includes mission-driven ventures, scientific businesses and companies in new categories. Bring a clear ask and tell us what you want an investor to understand about your work.",
     steps: [
       [
-        "Give investors a clear reason to look.",
-        "We work through your pitch and deck together. We look at recent comparable raises, how you explain the market and which milestones the round will fund.",
+        "Meet investors who have already said yes to a call.",
+        "We confirm that each investor’s interests fit your round and that they’ve asked to speak before anything reaches your calendar.",
       ],
       [
-        "Meet people who have done the reading.",
-        "We share your materials with selected investors after you give us permission. If an investor wants to meet, we send a briefing on their background and portfolio.",
+        "Get a briefing with sources.",
+        "Read about the investor, their portfolio and relevant past decisions. We cite our sources so you can follow up on the details that matter.",
       ],
       [
-        "Use each meeting to improve the next.",
-        "We rehearse the questions investors in your category are asking. After each call, we talk through what landed, what needs work and how to follow up.",
+        "Refine the story and the deck.",
+        "An operator and a behavioral scientist work with you on the order of your pitch, the evidence behind it and the decisions you want the investor to understand.",
+      ],
+      [
+        "Map the competition.",
+        "We research competitors and the alternatives your customers use today, then work through how you’ll explain the difference.",
+      ],
+      [
+        "Rehearse the hard questions.",
+        "We practice answering the questions investors in your category are asking right now.",
+      ],
+      [
+        "Compare recent rounds.",
+        "We look at what comparable companies have raised recently to help you assess the pricing of your round.",
+      ],
+      [
+        "Debrief after every meeting.",
+        "We compare notes on what landed, what needs work and what to follow up on before the next call.",
       ],
     ],
     closing: "What are you building?",
@@ -44,20 +60,28 @@ const audiences = {
       "We introduce emerging managers and independent sponsors to family offices and limited partners who have reviewed their strategy and asked to meet.",
     action: "Discuss your fund",
     url: fundRequest,
-    section: "Raising Fund I, II or III?",
-    note: "Our work spans venture, real estate and special situations. We also work with independent sponsors raising capital for a specific transaction.",
+    section: "What’s included for fund managers",
+    note: "We work with managers raising Fund I, II or III, as well as independent sponsors raising capital for a specific transaction. Our work spans venture, real estate and special situations.",
     steps: [
       [
-        "Present your track record in context.",
-        "We review your thesis, portfolio construction and materials through an allocator’s eyes. Together we compare your terms and track record with similar funds.",
-      ],
-      [
         "Check each allocator’s mandate.",
-        "Every quarter we ask LPs and family offices about their allocation plans. We share your materials only with your permission and where there’s a fit.",
+        "We ask family offices and LPs about their allocation plans each quarter. We schedule a meeting only when your fund fits and the allocator has agreed to speak.",
       ],
       [
-        "Start with the LP’s priorities.",
-        "When an allocator requests a conversation, you receive a briefing on their investments and preferences. We help you prepare and debrief with you afterward.",
+        "Know the portfolio before the call.",
+        "We brief you on each allocator’s investments, preferences and priorities for the year.",
+      ],
+      [
+        "Prepare your materials for LPs.",
+        "We work through your fund story, investment thesis and portfolio construction from an allocator’s perspective.",
+      ],
+      [
+        "Compare terms and track records.",
+        "We review how your terms and performance compare with similar funds so you can put your record in context.",
+      ],
+      [
+        "Get support between meetings.",
+        "We debrief after each conversation and help you prepare responses to open questions and plan the next follow-up.",
       ],
     ],
     closing: "Tell us about your fund.",
@@ -129,7 +153,7 @@ export function Audience({ kind }: { kind: keyof typeof audiences }) {
         </div>
       </section>
       <section className="network">
-        <div className="wrap section-space network-grid">
+        <div className="wrap section-space network-grid engagement">
           <div>
             <h2 className="display">{a.section}</h2>
             <p className="prose-copy">{a.note}</p>
@@ -169,7 +193,10 @@ export function Audience({ kind }: { kind: keyof typeof audiences }) {
           />
         </section>
       ) : (
-        <Stories initial={kind === "funds" ? 2 : 1} />
+        <>
+          <Process audience={kind} />
+          <Stories initial={kind === "funds" ? 2 : 1} />
+        </>
       )}
       <Close title={a.closing} copy={a.end} href={a.url} label={a.action} />
     </>

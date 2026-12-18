@@ -152,7 +152,7 @@ h2.display {
   flex-shrink: 0;
 }
 .site-links {
-  gap: clamp(1.3rem, 2.25vw, 2.65rem);
+  gap: clamp(1rem, 1.85vw, 2.35rem);
   font-size: clamp(0.875rem, 1.08vw, 1rem);
   font-weight: 460;
 }
@@ -398,12 +398,6 @@ h2.display {
   min-height: clamp(136px, 10.5vw, 175px);
   padding-block: 32px;
 }
-.affiliation-wrap > p {
-  color: #536066;
-  font-size: clamp(0.9rem, 1.08vw, 1.06rem);
-  line-height: 1.5;
-  white-space: nowrap;
-}
 .names {
   flex: 1;
   justify-content: space-between;
@@ -536,7 +530,7 @@ body:has(dialog[open]) {
     width: 90%;
   }
   .site-links {
-    gap: 1.48vw;
+    gap: 1.3vw;
   }
   .mast-cta {
     font-size: 0.84rem;
@@ -994,47 +988,6 @@ body:has(dialog[open]) {
   max-width: 12em;
   text-wrap: balance;
 }
-.filters {
-  display: flex;
-  gap: clamp(20px, 3vw, 45px);
-  border-bottom: 1px solid #cbd1cc;
-}
-.filters button {
-  color: var(--body);
-  position: relative;
-  padding: 0 0 15px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  font-size: clamp(0.93rem, 1.3vw, 1.18rem);
-}
-.filters button[aria-pressed="true"],
-.filters button:hover {
-  color: var(--ink);
-}
-.filters button:after {
-  content: "";
-  height: 2px;
-  background: currentColor;
-  position: absolute;
-  inset: auto 0 -1px;
-  transform: scaleX(0);
-  transition: transform 0.25s;
-}
-.filters button[aria-pressed="true"]:after {
-  transform: scaleX(1);
-}
-.directory {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 25px;
-  margin: 32px 0;
-  animation: swap-in 0.36s ease-out;
-  min-height: 14rem;
-}
-.directory li {
-  font-size: clamp(0.95rem, 1.18vw, 1.13rem);
-  line-height: 1.45;
-}
 .note {
   font-size: 0.865rem;
   line-height: 1.6;
@@ -1326,20 +1279,6 @@ body:has(dialog[open]) {
   }
   .prose-copy {
     margin-block: 19px 22px;
-  }
-  .filters {
-    gap: 0;
-    justify-content: space-between;
-  }
-  .filters button {
-    font-size: clamp(0.84rem, 3.65vw, 1rem);
-  }
-  .directory {
-    gap: 14px;
-    min-height: auto;
-  }
-  .directory li {
-    font-size: 0.92rem;
   }
   .voice-head {
     display: flex;

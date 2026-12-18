@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { Brand } from "@/components/edition/Brand";
 const main = [
+  ["Network", "/#network"],
   ["Founders", "/for-startups"],
   ["Fund managers", "/for-fund-managers"],
   ["Investors", "/for-investors"],
@@ -13,7 +14,7 @@ const main = [
 ];
 const more = [
   ["About us", "/about"],
-  ["Our network", "/#network"],
+  ["Meet the team", "/about#team"],
   ["Events", "/events"],
   ["Newsletter", "/newsletter"],
   ["FAQs", "/faq"],

@@ -2,30 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Close, Trail } from "@/components/edition/Sections";
 import { pageMeta } from "@/lib/meta";
-import { TEAM } from "@/lib/team";
-
-const people = [
-  {
-    key: 2,
-    role: "Senior Advisor",
-    bio: "Jordan co-founded stickK and leads Frago Investments, an angel group. An applied behavioral scientist and early-stage investor, he lectures in MBA programs at NYU and Wharton.",
-  },
-  {
-    key: 0,
-    role: "Chief Executive Officer",
-    bio: "Bryce began in biotech and wearables, helping startups speak to investors who understood the science. He now leads the firm and its relationships with founders and investors.",
-  },
-  {
-    key: 1,
-    role: "Co-Founder",
-    bio: "Zain has founded and exited four companies. He has built fundraising infrastructure for more than 500 companies and works with early-stage investors.",
-  },
-  {
-    key: 5,
-    role: "Managing Director, Thomas Capital Holdings",
-    bio: "Chayce leads the equity practice at Thomas Capital Holdings. He founded Synapse Network, our partner network for fund managers, LPs and family offices.",
-  },
-];
+import { Team } from "@/components/edition/Team";
+import { Offices } from "@/components/edition/LocalTime";
 export const metadata = pageMeta(
   "/about",
   "About Our Investor Relations Team",
@@ -52,46 +30,23 @@ export default function Page() {
           height={1333}
           sizes="90vw"
         />
-        <section className="section-space">
-          <h2 className="display">Meet the team</h2>
-          <div className="portraits">
-            {people.map(({ key, role, bio }) => {
-              const { name, photo, linkedin } = TEAM[key];
-              return (
-                <article key={key}>
-                  <Image
-                    src={photo}
-                    alt={name}
-                    width={600}
-                    height={600}
-                    sizes="(max-width:560px) 90vw, (max-width:950px) 42vw, 21vw"
-                  />
-                  <h3>{name}</h3>
-                  <p>{role}</p>
-                  <p>{bio}</p>
-                  {linkedin && (
-                    <a
-                      className="text-link"
-                      href={linkedin}
-                      aria-label={name + " on LinkedIn"}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      LinkedIn
-                    </a>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </section>
+        <Offices />
+        <Team />
         <section className="firm-note">
           <h2 className="display">Our role in a raise</h2>
           <div>
             <p className="body-type">
-              We review your materials, make introductions and help you prepare for the meetings. You handle
-              investment decisions and negotiations directly. Our fee stays fixed regardless of whether an
-              investment takes place.
+              A member of our team reads your materials and decides who should see them. We make each
+              introduction individually. We never send a mass pitch or put your raise in a public deal
+              directory.
+            </p>
+            <p className="body-type">
+              Investors join by signed agreement. Every quarter we ask what they want to see and where they’ve
+              finished investing. We only share your materials with your permission.
+            </p>
+            <p className="body-type">
+              We help you prepare for the meetings. You handle investment decisions and negotiations directly.
+              Our fee stays fixed regardless of whether an investment takes place.
             </p>
             <div className="pair">
               <Link href="/disclosures" className="text-link">

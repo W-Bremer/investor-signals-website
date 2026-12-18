@@ -24,6 +24,7 @@ export function Movie({
       <button
         type="button"
         aria-haspopup="dialog"
+        aria-label={label + " with " + name}
         className={"watch" + (hero ? " lead-play" : "")}
         onClick={() => {
           dialog.current?.showModal();

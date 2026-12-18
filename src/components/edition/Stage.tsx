@@ -1,57 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Pager } from "./Pager";
 import { Movie } from "./Stories";
 import { track } from "@vercel/analytics";
 
-const cities = [
-  { name: "New York", zone: "America/New_York", picture: "manhattan" },
-  { name: "Miami", zone: "America/New_York", picture: "miami" },
-  { name: "London", zone: "Europe/London", picture: "london" },
-];
-function Clock({ zone, now }: { zone: string; now: Date | null }) {
-  const time = now?.toLocaleTimeString("en-GB", {
-    timeZone: zone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  });
-  const [h, m] = (time || "10:09").split(":").map(Number);
-  return (
-    <>
-      <svg
-        aria-hidden="true"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        fill="none"
-        strokeLinecap="round"
-      >
-        <circle cx="12" cy="12" r="10.2" />
-        <path d="M12 12V6.8" transform={"rotate(" + (h * 30 + m / 2) + " 12 12)"} />
-        <path d="M12 12V4.3" transform={"rotate(" + m * 6 + " 12 12)"} />
-      </svg>
-      <span className="clock-time" aria-hidden={!time}>
-        {time || "--:--"}
-      </span>
-    </>
-  );
-}
+import { cities, Clock, useLocalTime } from "./LocalTime";
 
 export function Stage() {
   const [index, setIndex] = useState(0);
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useLocalTime();
   const [loaded, setLoaded] = useState([0]);
   const swipe = useRef<number[]>();
-  useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 10000);
-    return () => clearInterval(id);
-  }, []);
   function change(i: number) {
     const next = (i + cities.length) % cities.length;
     if (!loaded.includes(next)) setLoaded([...loaded, next]);
