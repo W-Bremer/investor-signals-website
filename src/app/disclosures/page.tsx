@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage, LegalSection } from "@/components/sections/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Disclosures",
-  description: "Required disclosures for Investor Signals LLC.",
-  robots: { index: false },
-};
+export const metadata=pageMeta("/disclosures","Disclosures","Review Investor Signals LLC’s role in introductions, our fixed compensation, limitations on our services and the risks of private investment.","website",false);
 
 export default function DisclosuresPage() {
   return (

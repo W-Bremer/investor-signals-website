@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/sections/LegalPage";
 import { SMS_SUPPORT_EMAIL } from "@/lib/sms";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How Investor Signals LLC handles your information, including our text message program.",
-  robots: { index: false },
-};
+export const metadata=pageMeta("/privacy","Privacy Policy","See how Investor Signals LLC collects, uses and protects personal information from inquiries, booking requests and text message subscriptions.","website",false);
 
 const linkCls = "font-semibold text-navy underline decoration-gold-500/60 underline-offset-4 hover:decoration-gold-600";
 

@@ -13,15 +13,15 @@ export function Network(){
     <div className="wrap section-space network-grid">
       <div>
         <h2 className="display">Who’s in the network?</h2>
-        <p className="prose-copy">More than 250 investors and principals have joined by signed agreement. Each quarter we ask what they’re investing in and where they’ve already committed their capital.</p>
-        <Link href="/for-investors" className="text-link">Joining as an investor</Link>
+        <p className="prose-copy">Over 250 participants have joined by signed agreement. Each quarter we ask what they’re investing in and where they’ve already committed their capital.</p>
+        <Link href="/for-investors" className="text-link">Join as an investor</Link>
       </div>
       <div>
         <div role="group" aria-label="Explore investor affiliations" className="filters">
           {groups.map(({name},i)=><button key={name} type="button" aria-pressed={selected===i} onClick={()=>{select(i);track("Investor category",{category:name})}}>{name}</button>)}
         </div>
         <div aria-live="polite"><ul className="directory" key={selected}>{groups[selected].members.map(n=><li key={n}>{n}</li>)}</ul></div>
-        <p className="note">These affiliations identify individual network members. The firms listed do not endorse Investor Signals.</p>
+        <p className="note">Affiliations are those of individual participants. Listing a firm does not imply its endorsement.</p>
       </div>
     </div>
   </section>

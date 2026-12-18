@@ -1,13 +1,4 @@
-import type { Metadata } from "next";
-import { RawHtml } from "@/components/site/RawHtml";
-import { html } from "@/content/startups";
-
-export const metadata: Metadata = {
-  title: "For Founders",
-  description:
-    "For companies raising $1M and up, early stage through growth: introductions to investors in market for your raise, confirmed before anything is scheduled.",
-};
-
-export default function ForStartupsPage() {
-  return <RawHtml html={html} />;
-}
+import { Audience } from "@/components/edition/Audience";
+import { pageMeta } from "@/lib/meta";
+export const metadata=pageMeta("/for-startups","Warm Investor Introductions for Startup Founders","Raising $1M or more? Meet angels, family offices and venture funds who have reviewed your deck. Prepare with investor briefings and pitch feedback.");
+export default function Page(){return <Audience kind="founders"/>}

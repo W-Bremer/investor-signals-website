@@ -1,13 +1,4 @@
-import type { Metadata } from "next";
-import { RawHtml } from "@/components/site/RawHtml";
-import { html } from "@/content/funds";
-
-export const metadata: Metadata = {
-  title: "For Fund Managers",
-  description:
-    "For managers raising a first, second or third fund: introductions to family offices and LPs whose mandate fits, confirmed before anything is scheduled.",
-};
-
-export default function ForFundManagersPage() {
-  return <RawHtml html={html} />;
-}
+import { Audience } from "@/components/edition/Audience";
+import { pageMeta } from "@/lib/meta";
+export const metadata=pageMeta("/for-fund-managers","LP & Family Office Introductions for Fund Managers","Raising a first, second or third fund? Meet limited partners and family offices with a relevant mandate who have reviewed your strategy and asked to talk.");
+export default function Page(){return <Audience kind="funds"/>}

@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { SmsOptInForm } from "@/components/forms/SmsOptInForm";
 import { SMS_DISCLOSURE_VERSION, SMS_SENDER, SMS_SUPPORT_EMAIL } from "@/lib/sms";
 
-export const metadata: Metadata = {
-  title: "Text message opt-in",
-  description:
-    "Opt in to automated text messages from Investor Signals LLC about your inquiry and appointments. Message frequency varies, message and data rates may apply, reply STOP to opt out.",
-};
+export const metadata=pageMeta("/sms-opt-in","Text Message Opt-In","Choose whether to receive text updates about your Investor Signals inquiries and appointments. Review message terms and how to unsubscribe.","website",false);
 
 const linkCls = "font-semibold text-navy underline decoration-gold-500/60 underline-offset-4 hover:decoration-gold-600";
 

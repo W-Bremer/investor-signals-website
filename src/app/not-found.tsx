@@ -1,21 +1,8 @@
-import { Button } from "@/components/ui/Button";
-
-export default function NotFound() {
-  return (
-    <section className="border-b border-navy/10">
-      <div className="container-edge pb-28 pt-24 md:pt-32">
-        <p className="eyebrow">404</p>
-        <h1 className="mt-7 max-w-3xl font-serif text-display-xl font-semibold text-navy">
-          There is no page here.
-        </h1>
-        <p className="mt-7 max-w-md font-sans text-[1.0625rem] leading-[1.75] text-navy/70">
-          The address may have changed, or it never existed. Either way, the
-          way back is simple.
-        </p>
-        <div className="mt-10">
-          <Button href="/">Return home</Button>
-        </div>
-      </div>
-    </section>
-  );
+import Link from "next/link";
+export default function NotFound(){
+  return <div className="wrap page-opening"><p className="category">404</p>
+    <h1 className="display">We couldn’t find that page.</h1>
+    <p className="prose-copy">Find out how introductions work or get in touch with the team directly.</p>
+    <div className="pair mt-8 items-center"><Link className="btn" href="/">Return home</Link><Link href="/request-an-introduction" className="text-link">Contact the team</Link></div>
+  </div>
 }

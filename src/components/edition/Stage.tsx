@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Pager } from "./Pager";
 import { Movie } from "./Stories";
 import { track } from "@vercel/analytics";
 
@@ -23,7 +24,6 @@ function Clock({zone,now}:{zone:string;now:Date|null}){
   </>;
 }
 
-import { Pager } from "./Pager";
 export function Stage(){
   const [index,setIndex]=useState(0);
   const [now,setNow]=useState<Date|null>(null);

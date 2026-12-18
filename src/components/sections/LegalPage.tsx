@@ -17,7 +17,7 @@ export function LegalPage({
       <PageHero label={label} title={title} />
       <section>
         <div className="container-edge py-16 md:py-20">
-          <p className="font-sans text-[0.8125rem] uppercase tracking-[0.14em] text-navy/45">
+          <p className="font-sans text-[0.8125rem] uppercase tracking-[0.14em] text-navy/75">
             Last updated {updated}
           </p>
           <div className="legal-body mt-10 max-w-[44rem] space-y-8">{children}</div>
