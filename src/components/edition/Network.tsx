@@ -3,7 +3,7 @@ const groups = [
   {
     name: "Family & private investment offices",
     description:
-      "Single-family and multi-family offices that can invest patient capital over a longer horizon.",
+      "Single-family and multi-family offices with the flexibility to back companies that need more time to grow.",
     members: [
       "Stelac",
       "Ligo Partners",
@@ -87,10 +87,13 @@ export function Network() {
           ))}
         </div>
         <div className="roster-foot">
-          <p>
-            Another 200+ participants include individual angels, operators and principals who make their own
-            investment decisions.
-          </p>
+          <div>
+            <h3 className="display">Individual investors</h3>
+            <p>
+              More than 200 other people have signed on, including angels, operators and principals who write
+              their own checks.
+            </p>
+          </div>
           <p className="note">
             These firms are affiliations of individual participants. Listing a firm does not imply its
             endorsement.

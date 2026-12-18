@@ -15,9 +15,8 @@ export default function RequestPage() {
       <section className="intro-opening">
         <h1 className="display">Discuss your raise.</h1>
         <p>
-          We work with founders and fund managers raising $1M or more. In 30 minutes, we’ll explore who you’d
-          like to meet and whether our network fits. If you write to us and there’s a fit, someone on our team
-          will respond within one business day.
+          Raising $1M or more? Book a 30-minute call or write to us about your company or fund. If your raise
+          fits the network, we’ll respond within one business day.
         </p>
         <p className="intro-investor">
           Investing capital?{" "}

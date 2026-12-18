@@ -62,7 +62,7 @@ export default function Page() {
             </div>
           ))}
           <p className="body-type tour-more">
-            Three more stops are planned. Dates and locations for the remaining events will be announced here.
+            Three more stops are planned. Dates and locations are still to be announced.
           </p>
         </section>
         <section className="past" id="signal-nyc">

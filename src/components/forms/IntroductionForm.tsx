@@ -125,7 +125,7 @@ export function IntroductionForm() {
 
   return (
     <form className="intro-form" onSubmit={onSubmit} onInput={onStart} method="post" aria-busy={sending}>
-      <p>If your raise fits our network, we’ll email you within one business day.</p>
+      <p>A few details are enough to get started. You can send your deck later.</p>
       <fieldset disabled={sending}>
         <legend className="sr-only">Tell us about your raise</legend>
         <div className="intro-types" role="group" aria-label="Type of raise">

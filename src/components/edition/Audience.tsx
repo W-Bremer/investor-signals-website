@@ -142,8 +142,8 @@ export function Audience({ kind }: { kind: keyof typeof audiences }) {
             <a href={a.url} className="btn">
               {a.action}
             </a>
-            <Link className="text-link" href={investor ? "/events" : a.url + "#write"}>
-              {investor ? "See private events" : "Write to us"}
+            <Link className="text-link" href={investor ? request + "#book" : a.url + "#write"}>
+              {investor ? "Book a call" : "Write to us"}
             </Link>
           </div>
           {investor && <p className="note investor-mail">bryce@investorsignals.co</p>}
@@ -157,9 +157,26 @@ export function Audience({ kind }: { kind: keyof typeof audiences }) {
           <div>
             <h2 className="display">{a.section}</h2>
             <p className="prose-copy">{a.note}</p>
-            <Link href={investor ? "/#network" : "/faq"} className="text-link">
-              {investor ? "Explore the network" : "Read the FAQs"}
-            </Link>
+            <div className="pair">
+              <Link href={investor ? "/#network" : "/faq"} className="text-link">
+                {investor ? "Explore the network" : "Read the FAQs"}
+              </Link>
+              {investor && (
+                <Link className="text-link" href="/events">
+                  See private events
+                </Link>
+              )}
+              {kind === "founders" && (
+                <Link className="text-link" href="/blog/the-investor-relations-playbook#services">
+                  Our outreach playbook
+                </Link>
+              )}
+              {kind === "funds" && (
+                <Link className="text-link" href="/#network">
+                  Explore the network
+                </Link>
+              )}
+            </div>
           </div>
           <div className="steps integrated">
             {a.steps.map(([title, body]) => (

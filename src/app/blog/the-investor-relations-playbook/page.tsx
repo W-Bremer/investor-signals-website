@@ -568,7 +568,8 @@ export default function PlaybookPage() {
         ))}
       </div>
 
-      <SectionTitle>How we help with your raise</SectionTitle>
+      <SectionTitle id="services">Two ways to work with us</SectionTitle>
+      <H3>Direct introductions</H3>
       <P>
         Start with your stage, sector and target check size. We compare
         those details with what investors in our network are looking for
@@ -579,6 +580,16 @@ export default function PlaybookPage() {
         Before you sit down, we brief both sides on the fit. You can use
         the first conversation to discuss the investor’s specific questions
         about your company.
+      </P>
+      <H3>Managed investor outreach</H3>
+      <P>
+        You can also ask the team to run the outreach process described in this guide.
+        We group potential investors by fit, tailor the message for each audience,
+        coordinate follow-ups across channels and prepare you for the meetings.
+      </P>
+      <P>
+        On the first call, we’ll discuss whether direct introductions, managed outreach
+        or a combination makes sense for your raise. We agree on the scope before we start.
       </P>
       <div className="mt-10">
         <Link className="btn" href="/request-an-introduction">Request an introduction</Link>

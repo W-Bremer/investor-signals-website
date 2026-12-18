@@ -48,7 +48,7 @@
   letter-spacing: -0.035em;
 }
 .roster section p,
-.roster-foot p:first-child,
+.roster-foot div p,
 .paths p {
   line-height: 1.62;
   color: var(--body);
@@ -71,11 +71,16 @@
   justify-content: space-between;
   gap: 3rem;
 }
-.roster-foot p:first-child {
+.roster-foot div p {
   max-width: 39em;
   color: var(--ink);
 }
+.roster-foot h3 {
+  font-size: clamp(1.55rem, 2vw, 2.2rem);
+  margin-bottom: 0.8rem;
+}
 .roster-foot .note {
+  align-self: end;
   max-width: 31em;
 }
 .mandates {

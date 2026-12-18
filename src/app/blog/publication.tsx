@@ -62,6 +62,7 @@ const editions: Record<string, Edition> = {
       presentation: "Preparing your pitch",
       diligence: "Follow-up and diligence",
       mistakes: "Common mistakes",
+      services: "Two ways to work with us",
     },
   },
 };

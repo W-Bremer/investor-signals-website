@@ -25,7 +25,17 @@ export default function Page() {
           <p className="note">You can unsubscribe at any time.</p>
         </div>
         <article>
-          <p className="category">{post.tag}</p>
+          <p className="category">
+            {post.tag} ·{" "}
+            <time dateTime={post.date}>
+              {new Date(post.date + "T12:00:00Z").toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+          </p>
           <h2>{post.title}</h2>
           <p className="prose-copy">{post.description}</p>
           <Link className="text-link" href={"/blog/" + post.slug}>

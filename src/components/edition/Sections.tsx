@@ -190,13 +190,10 @@ export function Gather() {
             height={1333}
             sizes="(max-width:760px) 43vw, 25vw"
           />
-          <Image
-            src={SIGNAL_NYC.wellsFargo.src}
-            alt={SIGNAL_NYC.wellsFargo.alt}
-            width={2000}
-            height={1333}
-            sizes="(max-width:760px) 45vw, 25vw"
-          />
+          <div>
+            <Image {...SIGNAL_NYC.crowd} alt={SIGNAL_NYC.crowd.alt} sizes="(max-width:760px) 45vw, 25vw" />
+            <Image {...SIGNAL_NYC.toast} alt={SIGNAL_NYC.toast.alt} sizes="(max-width:760px) 45vw, 25vw" />
+          </div>
         </div>
       </div>
       <div className="tour-preview">

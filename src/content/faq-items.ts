@@ -5,7 +5,7 @@ export const FAQ_PAIRS = [
   },
   {
     q: "How is this different from a cold outreach campaign?",
-    a: "Nothing goes out in your name. We speak individually with investors we know. You meet someone only after they’ve read your materials and asked for an introduction.",
+    a: "For introductions, nothing goes out in your name. We speak individually with investors we know. You meet someone only after they’ve read your materials and asked for an introduction.",
   },
   {
     q: "Who is actually in the network?",
