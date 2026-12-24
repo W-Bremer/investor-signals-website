@@ -9,7 +9,6 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { getPost } from "@/lib/posts";
 import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RelatedReading } from "@/components/blog/RelatedReading";
 
 const post = getPost("the-investor-relations-playbook")!;
 
@@ -697,7 +696,7 @@ export default function PlaybookPage() {
               ))}
             </div>
 
-            <SectionTitle>How to work with us</SectionTitle>
+            <SectionTitle>Two ways to work with us</SectionTitle>
             <P>
               If you&rsquo;ve read this far, you&rsquo;re either serious about
               your raise or you&rsquo;re procrastinating on something more
@@ -712,43 +711,33 @@ export default function PlaybookPage() {
               forwards. Real introductions from people who know us and trust the
               deal flow we bring.
             </P>
-            <H4>Preparation for the room</H4>
+            <H4>Full outreach execution</H4>
             <P>
-              An introduction only counts if you are ready for it. Before you
-              meet an investor, we help you sharpen your narrative and deck,
-              prepare a briefing on the person across the table, and rehearse
-              the questions your category is getting. The playbook above is the
-              thinking behind that preparation.
+              We run the entire playbook above for you. Investor segmentation,
+              personalized messaging, multi-channel outreach, follow-up cadence,
+              meeting preparation. Everything in sections 01 through 05,
+              executed by the team that wrote it.
             </P>
             <P>
-              Nothing goes out in your name. We match your raise against
-              investors we actually know, and a meeting only exists once the
-              investor has read your materials and asked for it. Introduced,
-              never blasted.
+              Most clients use both. The introductions open doors that outreach
+              alone never would. The outreach builds the pipeline that
+              introductions alone can&rsquo;t fill. Together, they give you the
+              kind of coverage that a $250K-a-year IR hire would, without the
+              $250K.
             </P>
             <Reveal className="mt-10">
               <Button href="/request-an-introduction">Tell us about your raise</Button>
             </Reveal>
 
             <p className="mt-16 border-t border-navy/10 pt-8 font-sans text-[0.8125rem] leading-[1.7] text-navy/50">
-              Investor Signals is an investor introduction and fundraising
-              advisory firm and is not a broker-dealer, investment adviser, or
-              placement agent. We do
+              Investor Signals is an introduction and outreach service and is
+              not a broker-dealer, investment adviser, or placement agent. We do
               not solicit or sell securities. All investment decisions and
               negotiations remain solely between founders and investors.
             </p>
           </div>
         </div>
       </article>
-
-      <RelatedReading
-        links={[
-        { href: "/for-startups", label: "Investor introductions for founders raising $1M and up" },
-        { href: "/faq", label: "FAQ: how our investor introductions work" },
-        { href: "/about", label: "About Investor Signals" },
-        { href: "/blog/signal-nyc-and-the-10-percent-problem", label: "Investors fund people they already know (Newsletter Issue 01)" },
-        ]}
-      />
 
       <NewsletterCta />
       <ClosingCta />

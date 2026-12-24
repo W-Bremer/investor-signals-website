@@ -10,7 +10,6 @@ import { ArrowRight } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
 import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RelatedReading } from "@/components/blog/RelatedReading";
 import { FLICKR_ALBUM_URL, NEWSLETTER_ROW, REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -316,15 +315,6 @@ export default function IssueOnePage() {
           </div>
         </div>
       </article>
-
-      <RelatedReading
-        links={[
-        { href: "/for-startups", label: "Investor introductions for founders raising $1M and up" },
-        { href: "/events", label: "The Signal Tour: our investor events" },
-        { href: "/case-studies", label: "Client stories, in their own words" },
-        { href: "/blog/the-87-5-percent-problem", label: "The 87.5% problem (Newsletter Issue 02)" },
-        ]}
-      />
 
       <NewsletterCta />
       <ClosingCta />

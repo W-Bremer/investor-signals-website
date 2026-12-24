@@ -9,7 +9,6 @@ import { ArrowRight, Check } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
 import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RelatedReading } from "@/components/blog/RelatedReading";
 import { REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -395,15 +394,6 @@ export default function IssueThreePage() {
           </div>
         </div>
       </article>
-
-      <RelatedReading
-        links={[
-        { href: "/for-startups", label: "Investor introductions for founders raising $1M and up" },
-        { href: "/for-fund-managers", label: "LP introductions for fund managers" },
-        { href: "/faq", label: "FAQ: how our investor introductions work" },
-        { href: "/blog/the-87-5-percent-problem", label: "The 87.5% problem (Newsletter Issue 02)" },
-        ]}
-      />
 
       <NewsletterCta />
       <ClosingCta />

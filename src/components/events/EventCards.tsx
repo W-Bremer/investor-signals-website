@@ -71,7 +71,7 @@ export function EventCards() {
       </div>
       <Reveal delay={400}>
         <p className="mt-7 font-sans text-[0.875rem] text-navy/55">
-          Exclusive to Synapse Network members.
+          Exclusive to Synapse Network members. Free until December 1.
         </p>
       </Reveal>
     </>

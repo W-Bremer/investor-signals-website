@@ -10,7 +10,6 @@ import { ArrowRight, Check } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
 import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RelatedReading } from "@/components/blog/RelatedReading";
 import { REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -489,15 +488,6 @@ export default function IssueTwoPage() {
           </div>
         </div>
       </article>
-
-      <RelatedReading
-        links={[
-        { href: "/for-startups", label: "Investor introductions for founders raising $1M and up" },
-        { href: "/faq", label: "FAQ: how our investor introductions work" },
-        { href: "/blog/investors-never-stop-looking", label: "Investors never stop looking (Newsletter Issue 03)" },
-        { href: "/blog/signal-nyc-and-the-10-percent-problem", label: "Investors fund people they already know (Newsletter Issue 01)" },
-        ]}
-      />
 
       <NewsletterCta />
       <ClosingCta />
