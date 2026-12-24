@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -8,18 +10,18 @@ import { Button } from "@/components/ui/Button";
 import { EventCards } from "@/components/events/EventCards";
 import { FLICKR_ALBUM_URL, GALLERY_GRID, SIGNAL_NYC } from "@/lib/signal-nyc";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/events",
   title: "Events",
   description:
     "The Signal Tour: investor events seated by who should meet whom. Signal SF on January 28, 2027 and Signal Alpine in Park City in early March 2027, for Synapse Network members.",
-  openGraph: {
-    images: [{ url: SIGNAL_NYC.crowd.src, width: SIGNAL_NYC.crowd.width, height: SIGNAL_NYC.crowd.height, alt: SIGNAL_NYC.crowd.alt }],
-  },
-};
+  image: SIGNAL_NYC.crowd,
+});
 
 export default function EventsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Events", path: "/events" }])} />
       <PageHero
         label="The Signal Tour"
         title="Investor events seated by who should meet whom."

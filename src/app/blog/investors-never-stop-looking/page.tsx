@@ -7,6 +7,8 @@ import { NewsletterCta } from "@/components/sections/NewsletterCta";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
+import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
+import { JsonLd } from "@/components/site/JsonLd";
 import { REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -23,10 +25,14 @@ const PITCHBOOK_URL =
   "https://pitchbook.brightspotcdn.com/08/99/054b9fa74bf8b54581807f394575/2026-us-venture-capital-outlook-midyear-update.pdf";
 const XAI_URL = "https://x.ai/news/series-c";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/blog/investors-never-stop-looking",
   title: post.title,
   description: post.seoDescription ?? post.description,
-};
+  type: "article",
+  publishedTime: post.date,
+  modifiedTime: post.modified ?? post.date,
+});
 
 /* ------------------------------------------------------------------ */
 /* Local article primitives (shared style with the other posts)        */
@@ -109,15 +115,7 @@ function formatDate(iso: string) {
   });
 }
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.title,
-  description: post.seoDescription ?? post.description,
-  datePublished: post.date,
-  author: { "@type": "Organization", name: "Investor Signals LLC" },
-  publisher: { "@type": "Organization", name: "Investor Signals LLC" },
-};
+const articleJsonLd = articleJsonLdFor(post);
 
 const TOOLS: { name: string; href: string; body: string }[] = [
   {
@@ -145,9 +143,12 @@ const TOOLS: { name: string; href: string; body: string }[] = [
 export default function IssueThreePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Insights", path: "/blog" },
+          { name: post.title, path: "/blog/investors-never-stop-looking" },
+        ])}
       />
 
       <PageHero label={post.tag} title={post.title}>

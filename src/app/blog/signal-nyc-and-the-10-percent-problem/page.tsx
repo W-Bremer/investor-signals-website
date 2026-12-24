@@ -8,6 +8,8 @@ import { NewsletterCta } from "@/components/sections/NewsletterCta";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ArrowRight } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
+import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
+import { JsonLd } from "@/components/site/JsonLd";
 import { FLICKR_ALBUM_URL, NEWSLETTER_ROW, REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -19,13 +21,15 @@ import { FLICKR_ALBUM_URL, NEWSLETTER_ROW, REQUEST_INVITE_URL } from "@/lib/sign
 
 const post = getPost("signal-nyc-and-the-10-percent-problem")!;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/blog/signal-nyc-and-the-10-percent-problem",
   title: post.title,
   description: post.seoDescription ?? post.description,
-  openGraph: post.image
-    ? { images: [{ url: post.image.src, width: post.image.width, height: post.image.height, alt: post.image.alt }] }
-    : undefined,
-};
+  type: "article",
+  publishedTime: post.date,
+  modifiedTime: post.modified ?? post.date,
+  image: post.image,
+});
 
 /* ------------------------------------------------------------------ */
 /* Local article primitives (shared style with the playbook post)      */
@@ -88,16 +92,7 @@ function formatDate(iso: string) {
   });
 }
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.title,
-  description: post.seoDescription ?? post.description,
-  datePublished: post.date,
-  image: post.image ? [post.image.src] : undefined,
-  author: { "@type": "Organization", name: "Investor Signals LLC" },
-  publisher: { "@type": "Organization", name: "Investor Signals LLC" },
-};
+const articleJsonLd = articleJsonLdFor(post);
 
 const STEPS: { lead: string; body: string }[] = [
   {
@@ -117,9 +112,12 @@ const STEPS: { lead: string; body: string }[] = [
 export default function IssueOnePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Insights", path: "/blog" },
+          { name: post.title, path: "/blog/signal-nyc-and-the-10-percent-problem" },
+        ])}
       />
 
       <PageHero label={post.tag} title={post.title}>
@@ -281,7 +279,7 @@ export default function IssueOnePage() {
                 This year we passed 100+ successful engagements, connecting
                 startups with investors through warm, pre-confirmed
                 introductions.{" "}
-                <strong className="font-semibold text-navy">Flat fee per meeting. No success fees. No equity.</strong>
+                <strong className="font-semibold text-navy">One flat engagement fee. No success fees. No equity.</strong>
               </P>
               <P>
                 We’re not a database. We talk to investors every week, and we

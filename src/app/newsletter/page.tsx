@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
@@ -6,11 +8,12 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { ArrowRight } from "@/components/ui/icons";
 import { POSTS } from "@/lib/posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/newsletter",
   title: "Newsletter",
   description:
     "The Investor Signals newsletter. Every week: what we're hearing from investors, what's working in raises right now, and the data behind it. No fluff. Honest odds.",
-};
+});
 
 const latestIssue = POSTS.find((p) => p.tag.toLowerCase().startsWith("newsletter"));
 
@@ -26,6 +29,7 @@ function formatDate(iso: string) {
 export default function NewsletterPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Newsletter", path: "/newsletter" }])} />
       <PageHero
         label="Newsletter"
         title="The Investor Signals newsletter"

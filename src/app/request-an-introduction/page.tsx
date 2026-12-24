@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import { RawHtml } from "@/components/site/RawHtml";
+import { JsonLd } from "@/components/site/JsonLd";
 import { IntroductionForm } from "@/components/forms/IntroductionForm";
 import { BookingCalendar } from "@/components/forms/BookingCalendar";
 import { html as intro } from "@/content/request_intro";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/request-an-introduction",
   title: "Request an Introduction",
   description:
     "Book a call with the team, or tell us about your raise in writing. We take on raises of $1M and up, and you will hear from us within one business day.",
-};
+});
 
 const eyebrow = {
   margin: "0 0 22px",
@@ -21,6 +24,7 @@ const eyebrow = {
 export default function RequestIntroductionPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Request an Introduction", path: "/request-an-introduction" }])} />
       <section
         className="ns"
         style={{

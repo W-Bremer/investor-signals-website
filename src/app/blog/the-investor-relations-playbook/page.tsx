@@ -7,13 +7,19 @@ import { Button } from "@/components/ui/Button";
 import { NewsletterCta } from "@/components/sections/NewsletterCta";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { getPost } from "@/lib/posts";
+import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
+import { JsonLd } from "@/components/site/JsonLd";
 
 const post = getPost("the-investor-relations-playbook")!;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/blog/the-investor-relations-playbook",
   title: post.title,
   description: post.description,
-};
+  type: "article",
+  publishedTime: post.date,
+  modifiedTime: post.modified ?? post.date,
+});
 
 /* ------------------------------------------------------------------ */
 /* Local article primitives                                            */
@@ -119,22 +125,17 @@ function Stat({ n, l, accent = false }: { n: string; l: string; accent?: boolean
 
 /* ------------------------------------------------------------------ */
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.title,
-  description: post.description,
-  datePublished: post.date,
-  author: { "@type": "Organization", name: "Investor Signals LLC" },
-  publisher: { "@type": "Organization", name: "Investor Signals LLC" },
-};
+const articleJsonLd = articleJsonLdFor(post);
 
 export default function PlaybookPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Insights", path: "/blog" },
+          { name: post.title, path: "/blog/the-investor-relations-playbook" },
+        ])}
       />
 
       <PageHero
