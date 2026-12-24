@@ -8,6 +8,9 @@ import { NewsletterCta } from "@/components/sections/NewsletterCta";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { getPost } from "@/lib/posts";
+import { articleJsonLd as articleJsonLdFor, breadcrumbJsonLd, pageMeta } from "@/lib/meta";
+import { JsonLd } from "@/components/site/JsonLd";
+import { RelatedReading } from "@/components/blog/RelatedReading";
 import { REQUEST_INVITE_URL } from "@/lib/signal-nyc";
 
 /*
@@ -23,10 +26,14 @@ const CARTA_URL = "https://carta.com/data/state-of-private-markets-q1-2026-full-
 const LISTING_URL =
   "https://www.compass.com/homedetails/500-Greenwich-St-Unit-202-Manhattan-NY-10013/2217896404871616313_lid/";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/blog/the-87-5-percent-problem",
   title: post.title,
   description: post.seoDescription ?? post.description,
-};
+  type: "article",
+  publishedTime: post.date,
+  modifiedTime: post.modified ?? post.date,
+});
 
 /* ------------------------------------------------------------------ */
 /* Local article primitives (shared style with the other posts)        */
@@ -122,15 +129,7 @@ function formatDate(iso: string) {
   });
 }
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.title,
-  description: post.seoDescription ?? post.description,
-  datePublished: post.date,
-  author: { "@type": "Organization", name: "Investor Signals LLC" },
-  publisher: { "@type": "Organization", name: "Investor Signals LLC" },
-};
+const articleJsonLd = articleJsonLdFor(post);
 
 /** Bar widths follow the email's chart: share of the row's available width. */
 const SEED_CHART: { label: string; rows: { year: string; value: ReactNode; share: number; color: string; emphasis: boolean }[] }[] = [
@@ -242,9 +241,12 @@ const STEPS: { lead: string; body: ReactNode }[] = [
 export default function IssueTwoPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Insights", path: "/blog" },
+          { name: post.title, path: "/blog/the-87-5-percent-problem" },
+        ])}
       />
 
       <PageHero label={post.tag} title={post.title}>
@@ -487,6 +489,15 @@ export default function IssueTwoPage() {
           </div>
         </div>
       </article>
+
+      <RelatedReading
+        links={[
+        { href: "/for-startups", label: "Investor introductions for founders raising $1M and up" },
+        { href: "/faq", label: "FAQ: how our investor introductions work" },
+        { href: "/blog/investors-never-stop-looking", label: "Investors never stop looking (Newsletter Issue 03)" },
+        { href: "/blog/signal-nyc-and-the-10-percent-problem", label: "Investors fund people they already know (Newsletter Issue 01)" },
+        ]}
+      />
 
       <NewsletterCta />
       <ClosingCta />

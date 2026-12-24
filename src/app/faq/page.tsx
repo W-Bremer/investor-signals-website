@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { RawHtml } from "@/components/site/RawHtml";
+import { JsonLd } from "@/components/site/JsonLd";
 import { html } from "@/content/faq";
 import { FAQ_PAIRS } from "@/content/faq-items";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Questions",
-  description:
-    "How the Investor Signals network works, who is in it, what size raises we take on, and what happens before an introduction is made.",
-};
+const DESCRIPTION =
+  "How the Investor Signals network works, who is in it, what size raises we take on, and what happens before an introduction is made.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/faq",
+  title: "FAQ: How Our Investor Introductions Work",
+  description: DESCRIPTION,
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -22,7 +27,8 @@ const faqJsonLd = {
 export default function FaqPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "FAQ", path: "/faq" }])} />
       <RawHtml html={html} />
     </>
   );

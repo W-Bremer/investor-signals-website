@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/sections/LegalPage";
 import { SMS_SUPPORT_EMAIL } from "@/lib/sms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/terms",
   title: "Terms",
-  description: "Terms of use for the Investor Signals LLC website, including our text message terms.",
-  robots: { index: false },
-};
+  description:
+    "Terms of use for the Investor Signals LLC website, including our text message terms.",
+  index: false,
+});
 
 const linkCls = "font-semibold text-navy underline decoration-gold-500/60 underline-offset-4 hover:decoration-gold-600";
 

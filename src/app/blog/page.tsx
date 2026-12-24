@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { RawHtml } from "@/components/site/RawHtml";
+import { JsonLd } from "@/components/site/JsonLd";
 import { html as hero } from "@/content/blog_hero";
 import { POSTS } from "@/lib/posts";
 
-export const metadata: Metadata = {
-  title: "Insights",
+export const metadata: Metadata = pageMeta({
+  path: "/blog",
+  title: "Fundraising Insights",
   description:
     "A weekly note from inside the network: where capital is moving, what investors are asking for, and what that means for your next raise.",
-};
+});
 
 function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -24,6 +27,7 @@ const serif = "var(--font-serif), Georgia, serif";
 export default function BlogPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Insights", path: "/blog" }])} />
       <RawHtml html={hero} />
       <section className="ns" style={{ maxWidth: 1320, margin: "0 auto", padding: "0 40px 120px" }}>
         <div style={{ borderTop: "1px solid #14171C" }}>

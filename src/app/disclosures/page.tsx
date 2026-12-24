@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage, LegalSection } from "@/components/sections/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/disclosures",
   title: "Disclosures",
-  description: "Required disclosures for Investor Signals LLC.",
-  robots: { index: false },
-};
+  description:
+    "Required disclosures for Investor Signals LLC.",
+  index: false,
+});
 
 export default function DisclosuresPage() {
   return (

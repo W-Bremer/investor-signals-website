@@ -10,6 +10,8 @@ export type Post = {
   seoDescription?: string;
   /** Header image, served from /public. Also used for social cards. */
   image?: { src: string; alt: string; width: number; height: number };
+  /** ISO date the post was last substantively updated (structured data). */
+  modified?: string;
 };
 
 /** Newest first. Add each week's post to the top of this list. */
@@ -24,6 +26,7 @@ export const POSTS: Post[] = [
     date: "2026-11-04",
     readingTime: "5 min read",
     tag: "Newsletter · Issue 03",
+    modified: "2026-11-28",
   },
   {
     slug: "the-87-5-percent-problem",
@@ -35,6 +38,7 @@ export const POSTS: Post[] = [
     date: "2026-10-28",
     readingTime: "6 min read",
     tag: "Newsletter · Issue 02",
+    modified: "2026-10-28",
   },
   {
     slug: "signal-nyc-and-the-10-percent-problem",
@@ -46,6 +50,7 @@ export const POSTS: Post[] = [
     date: "2026-10-21",
     readingTime: "5 min read",
     tag: "Newsletter · Issue 01",
+    modified: "2026-12-23",
     image: {
       src: "/signal-nyc/signal-nyc-team.jpg",
       alt: "Signal NYC, Reserve Padel Hudson Yards: Investor Signals team in front of the step-and-repeat banner",
@@ -61,6 +66,7 @@ export const POSTS: Post[] = [
     date: "2026-09-17",
     readingTime: "18 min read",
     tag: "Playbook",
+    modified: "2026-12-23",
   },
 ];
 
