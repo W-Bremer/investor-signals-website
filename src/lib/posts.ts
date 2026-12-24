@@ -17,6 +17,18 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
+    slug: "investor-introduction-firm-cost",
+    title: "What an investor introduction firm costs: flat fee vs. success fee vs. retainer",
+    description:
+      "How investor introduction firms, placement agents and fundraising advisors get paid, what each pricing model rewards, and the questions to ask before you sign.",
+    seoDescription:
+      "What does an investor introduction firm cost? How flat fees, success fees and retainers compare, and how Investor Signals prices a raise: one flat fee, no success fees, no equity.",
+    date: "2026-12-24",
+    readingTime: "7 min read",
+    tag: "Guide",
+    modified: "2026-12-24",
+  },
+  {
     slug: "investors-never-stop-looking",
     title: "Investors never stop looking",
     description:
