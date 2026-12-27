@@ -17,6 +17,54 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
+    slug: "how-to-prepare-for-an-investor-meeting",
+    title: "How to prepare for an investor meeting (founders raising $1M+)",
+    description:
+      "How founders raising $1M and up prepare for an investor meeting: research the investor, settle on one story and a clear ask, rehearse the hard questions, and debrief afterwards.",
+    seoDescription:
+      "How to prepare for an investor meeting when raising $1M+: research the investor, know your ask, rehearse hard questions, prep your data room and follow up.",
+    date: "2026-12-27",
+    readingTime: "7 min read",
+    tag: "Guide",
+    modified: "2026-12-27",
+  },
+  {
+    slug: "how-emerging-fund-managers-find-lps",
+    title: "How emerging fund managers find LPs and family offices (Fund I, II and III)",
+    description:
+      "Why bought LP databases fail, who actually backs first- through third-time funds, and how to compare DIY outreach, placement agents and flat-fee LP introductions.",
+    seoDescription:
+      "How emerging fund managers raising Fund I, II or III find family offices and LPs. Compare warm networks, LP databases, placement agents and flat-fee introductions.",
+    date: "2026-12-26",
+    readingTime: "6 min read",
+    tag: "Guide",
+    modified: "2026-12-26",
+  },
+  {
+    slug: "warm-investor-introductions-vs-cold-outreach",
+    title: "Warm investor introductions vs. cold outreach: what actually gets meetings",
+    description:
+      "Why only 10% of VC deals come in cold, how outreach agencies burn your name, and how to decide between DIY cold outreach and personal warm introductions.",
+    seoDescription:
+      "Compare warm investor introductions, DIY cold outreach, and outreach agencies. Real data and trade-offs for founders raising $1M+ and fund managers.",
+    date: "2026-12-25",
+    readingTime: "6 min read",
+    tag: "Guide",
+    modified: "2026-12-25",
+  },
+  {
+    slug: "investor-introduction-firm-cost",
+    title: "What an investor introduction firm costs: flat fee vs. success fee vs. retainer",
+    description:
+      "How investor introduction firms, placement agents and fundraising advisors get paid, what each pricing model rewards, and the questions to ask before you sign.",
+    seoDescription:
+      "What does an investor introduction firm cost? How flat fees, success fees and retainers compare, and how Investor Signals prices a raise: one flat fee, no success fees, no equity.",
+    date: "2026-12-24",
+    readingTime: "7 min read",
+    tag: "Guide",
+    modified: "2026-12-24",
+  },
+  {
     slug: "investors-never-stop-looking",
     title: "Investors never stop looking",
     description:
