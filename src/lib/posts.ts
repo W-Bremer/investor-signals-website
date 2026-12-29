@@ -17,6 +17,18 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
+    slug: "how-to-find-investors-for-your-startup",
+    title: "How to find investors for your startup: ways to raise $1M+ compared",
+    description:
+      "Compare seven ways founders raising $1M or more find investors: their own network, accelerators, cold outreach, investor databases and platforms, equity crowdfunding, placement agents and investor introduction firms.",
+    seoDescription:
+      "How to find investors for a startup raising $1M+: compare your own network, accelerators, cold outreach, investor platforms, crowdfunding, brokers and introductions.",
+    date: "2026-12-29",
+    readingTime: "11 min read",
+    tag: "Guide",
+    modified: "2026-12-29",
+  },
+  {
     slug: "how-to-prepare-for-an-investor-meeting",
     title: "How to prepare for an investor meeting (founders raising $1M+)",
     description:
