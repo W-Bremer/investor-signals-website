@@ -17,26 +17,6 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
-    slug: "how-to-vet-a-fundraising-firm",
-    title: "How to vet a fundraising firm or investor introduction service: red flags and questions to ask",
-    description:
-      "How founders and fund managers vet a fundraising firm, consultant, placement agent or investor introduction service: the red flags, the questions to ask before you hire, and how to check the answers.",
-    seoDescription:
-      "How to vet a fundraising firm or investor introduction service: red flags, questions to ask before you hire, placement agent vs introduction firm, and is an advisor worth it.",
-    date: "2026-12-28",
-    readingTime: "8 min read",
-    tag: "Guide",
-    modified: "2026-12-28",
-    slug: "how-to-find-investors-for-your-startup",
-    title: "How to find investors for your startup: ways to raise $1M+ compared",
-    description:
-      "Compare seven ways founders raising $1M or more find investors: their own network, accelerators, cold outreach, investor databases and platforms, equity crowdfunding, placement agents and investor introduction firms.",
-    seoDescription:
-      "How to find investors for a startup raising $1M+: compare your own network, accelerators, cold outreach, investor platforms, crowdfunding, brokers and introductions.",
-    date: "2026-12-29",
-    readingTime: "11 min read",
-    tag: "Guide",
-    modified: "2026-12-29",
     slug: "how-long-does-it-take-to-raise-a-seed-round",
     title: "How long does it take to raise a seed round? A timeline for a $1M+ round",
     description:
@@ -47,6 +27,30 @@ export const POSTS: Post[] = [
     readingTime: "10 min read",
     tag: "Guide",
     modified: "2026-12-30",
+  },
+  {
+    slug: "how-to-find-investors-for-your-startup",
+    title: "How to find investors for your startup: ways to raise $1M+ compared",
+    description:
+      "Compare seven ways founders raising $1M or more find investors: their own network, accelerators, cold outreach, investor databases and platforms, equity crowdfunding, placement agents and investor introduction firms.",
+    seoDescription:
+      "How to find investors for a startup raising $1M+: compare your own network, accelerators, cold outreach, investor platforms, crowdfunding, brokers and introductions.",
+    date: "2026-12-29",
+    readingTime: "11 min read",
+    tag: "Guide",
+    modified: "2026-12-29",
+  },
+  {
+    slug: "how-to-vet-a-fundraising-firm",
+    title: "How to vet a fundraising firm or investor introduction service: red flags and questions to ask",
+    description:
+      "How founders and fund managers vet a fundraising firm, consultant, placement agent or investor introduction service: the red flags, the questions to ask before you hire, and how to check the answers.",
+    seoDescription:
+      "How to vet a fundraising firm or investor introduction service: red flags, questions to ask before you hire, placement agent vs introduction firm, and is an advisor worth it.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    tag: "Guide",
+    modified: "2026-12-28",
   },
   {
     slug: "how-to-prepare-for-an-investor-meeting",
