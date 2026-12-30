@@ -17,6 +17,18 @@ export type Post = {
 /** Newest first. Add each week's post to the top of this list. */
 export const POSTS: Post[] = [
   {
+    slug: "how-long-does-it-take-to-raise-a-seed-round",
+    title: "How long does it take to raise a seed round? A timeline for a $1M+ round",
+    description:
+      "A phase-by-phase fundraising timeline for founders raising a seed round of $1M or more, from preparing materials to closing, with the delays to plan for.",
+    seoDescription:
+      "How long does it take to raise a seed round? See a fundraising timeline for a $1M+ round, from preparation and investor meetings to diligence and closing.",
+    date: "2026-12-30",
+    readingTime: "10 min read",
+    tag: "Guide",
+    modified: "2026-12-30",
+  },
+  {
     slug: "how-to-prepare-for-an-investor-meeting",
     title: "How to prepare for an investor meeting (founders raising $1M+)",
     description:
